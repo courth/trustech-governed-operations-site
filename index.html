@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trustech Governed Operations | Deployment-readiness evidence</title>
+  <meta name="description" content="A services-backed pilot for client-controlled, export-first deployment-readiness evidence. Explore an interactive synthetic demonstration.">
+  <meta name="theme-color" content="#071a33">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Trustech Governed Operations">
+  <meta property="og:description" content="Governed deployment-readiness evidence before a change.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Trustech Governed Operations home">
+        <img src="assets/trustech-logo.png" alt="Trustech">
+        <span>Governed Operations</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <a href="#routes">Routes</a><a href="#assessment">Readiness demo</a><a href="#offer">Pilot offer</a><a href="#governance">Boundaries</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Trustech Governed Operations</p>
+          <h1>Make the deployment decision <em>before</em> the change.</h1>
+          <p class="lede">A bounded, services-backed pilot that turns one client-created, read-only export into inspectable readiness evidence, explicit findings, and a portable review packet.</p>
+          <div class="hero-actions"><a class="button primary" href="#assessment">Try the synthetic demo</a><a class="button secondary" href="#offer">Review the pilot</a></div>
+          <p class="boundary-note"><strong>Current classification:</strong> services-backed pilot. No authorized real connector, production write, production-readiness claim, or autonomous deployment.</p>
+        </div>
+        <aside class="decision-card" aria-label="Readiness decision overview">
+          <div class="decision-top"><span>Pre-change review</span><span class="status-dot">Synthetic example</span></div>
+          <div class="signal"><span>Source snapshot</span><strong>Revision-pinned</strong></div>
+          <div class="signal"><span>Policy result</span><strong class="hold">HOLD</strong></div>
+          <div class="signal"><span>External actions</span><strong>None</strong></div>
+          <div class="trace" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p>Evidence → policy → decision → review packet</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="routes">
+      <div class="section-head"><p class="eyebrow">One governed core · three explicit routes</p><h2>Start narrow. Expand only with evidence.</h2><p>Each route has a distinct buyer, boundary, and acceptance gate. Only Route A is the current offer.</p></div>
+      <div class="route-grid">
+        <article class="route-card featured"><div class="route-label"><span>Route A</span><b>Current pilot</b></div><h3>Deploy Engineer Copilot</h3><p>Pre-change discovery, readiness assessment, configuration drafts, and human-reviewed decision evidence.</p><ul><li>Client-created, read-only export</li><li>Revision-pinned findings and provenance</li><li>Draft-only output and explicit holds</li></ul><a href="#offer">See pilot scope <span aria-hidden="true">→</span></a></article>
+        <article class="route-card"><div class="route-label"><span>Route B</span><b class="roadmap">Roadmap</b></div><h3>Autonomous Reliability Operator</h3><p>Bounded diagnosis and reversible remediation for mature, explicitly delegated operational domains.</p><ul><li>Allowlisted actions only</li><li>Authoritative readback</li><li>Reconciliation and quarantine</li></ul><p class="small">Not currently offered as a production capability.</p></article>
+        <article class="route-card"><div class="route-label"><span>Route C</span><b class="roadmap">Roadmap</b></div><h3>Governed Adaptive Operations Agent</h3><p>Versioned propose, evaluate, shadow, approve, promote, and rollback lifecycle.</p><ul><li>No self-granted permissions</li><li>Independent evaluation gates</li><li>Named promotion and rollback</li></ul><p class="small">Destination route; not ready for an external pilot.</p></article>
+      </div>
+    </section>
+
+    <section class="assessment-section" id="assessment">
+      <div class="section-head light"><p class="eyebrow">Interactive Route A demonstration</p><h2>Run a synthetic readiness assessment.</h2><p>This browser-only demo uses your selections only. It sends, stores, or analyzes no data externally. Results are illustrative—not a security review, approval, or production-readiness certificate.</p></div>
+      <div class="demo-banner" role="note"><strong>SYNTHETIC DEMONSTRATION</strong><span>No client data · No connector · No system action</span></div>
+      <div class="assessment-grid">
+        <form id="readiness-form" class="assessment-form">
+          <fieldset><legend>Evidence snapshot</legend>
+            <label><input type="checkbox" name="revision"> Export is pinned to an exact source revision</label>
+            <label><input type="checkbox" name="provenance"> Source ownership and provenance are documented</label>
+            <label><input type="checkbox" name="scope"> Tenant and workflow scope are unambiguous</label>
+          </fieldset>
+          <fieldset><legend>Governance controls</legend>
+            <label><input type="checkbox" name="policy"> A versioned readiness policy exists</label>
+            <label><input type="checkbox" name="acceptor"> A named human acceptor owns the decision</label>
+            <label><input type="checkbox" name="denials"> Denial and stale-evidence cases are defined</label>
+          </fieldset>
+          <fieldset><legend>Change boundary</legend>
+            <label for="access">Highest access required for this review</label>
+            <select id="access" name="access"><option value="unknown">Not yet defined</option><option value="export">Client-created read-only export</option><option value="direct">Direct read-only connection</option><option value="write">Write access</option></select>
+            <label><input type="checkbox" name="rollback"> Rollback/removal ownership is documented</label>
+          </fieldset>
+          <button class="button gold" type="submit">Generate synthetic decision</button>
+        </form>
+        <section id="result" class="result-panel" aria-live="polite" aria-labelledby="result-title">
+          <p class="result-kicker">Awaiting assessment</p><h3 id="result-title">Select the evidence you can support.</h3>
+          <div class="score-ring" aria-label="No score yet"><span>—</span><small>/ 100</small></div>
+          <p class="result-summary">The demonstration will return a HOLD or REVIEW outcome and list the missing evidence. It cannot authorize a deployment.</p>
+          <div id="findings"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="offer">
+      <div class="split-head"><div><p class="eyebrow">The bounded offer</p><h2>One workflow. One decision. Inspectable evidence.</h2></div><p>Route A is offered as separately scoped discovery and design-partner pilot services. Pricing, timing, demand, ROI, and repeatability remain unvalidated until a paid engagement records actual outcomes and delivery economics.</p></div>
+      <div class="offer-grid">
+        <article><span>01</span><h3>Paid discovery hypothesis</h3><p>Define the named deployment decision, owner, acceptor, baseline, export contract, security path, and procurement next step.</p></article>
+        <article><span>02</span><h3>Design-partner pilot hypothesis</h3><p>Assess one client-created export under one versioned policy in a client-controlled installation, then review the evidence jointly.</p></article>
+        <article><span>03</span><h3>Recorded outcome</h3><p>The named acceptor records approval, deferral, or rejection—including disagreements. Technical verification alone is not acceptance.</p></article>
+      </div>
+      <div class="deliverable"><div><p class="eyebrow">Pilot deliverable</p><h3>Decision evidence, not autonomous action.</h3></div><ul><li>Revision-pinned hold/proceed recommendation</li><li>Missing-evidence and policy findings</li><li>Portable review packet and causal audit</li><li>Fail-closed synthetic demonstrations</li><li>Deletion and handoff evidence at close</li></ul></div>
+    </section>
+
+    <section class="section governance" id="governance">
+      <div class="section-head"><p class="eyebrow">Governance & security boundary</p><h2>What the pilot does—and deliberately does not do.</h2></div>
+      <div class="boundary-grid">
+        <article class="does"><h3>Inside the boundary</h3><ul><li>Client-controlled runtime and artifact path</li><li>Read-only, revision-pinned export by default</li><li>Explicit policy versions and provenance</li><li>Human review and recorded acceptance decision</li><li>Inspectible, exportable decision evidence</li><li>Fail-closed handling of stale or mismatched input</li></ul></article>
+        <article class="does-not"><h3>Outside the boundary</h3><ul><li>No production write or autonomous remediation</li><li>No credentials or direct connection by default</li><li>No certified connector or enterprise IAM claim</li><li>No compliance, SLA, ROI, or security guarantee</li><li>No immutable-audit or production-readiness claim</li><li>No planner-controlled permission expansion</li></ul></article>
+      </div>
+      <div class="stop-strip"><strong>Stop conditions</strong><span>Ambiguous tenant scope</span><span>Stale evidence</span><span>Mismatched approval</span><span>Unavailable readback</span><span>Expanded permissions</span></div>
+    </section>
+
+    <section class="section acceptance" id="acceptance">
+      <div class="split-head"><div><p class="eyebrow">Acceptance criteria</p><h2>A pilot advances only when the evidence holds.</h2></div><p>A real engagement requires separate written authorization, contract and security review, and a named client acceptor.</p></div>
+      <ol class="criteria"><li><b>Install</b><span>The exact retained package installs from the agreed client-controlled path.</span></li><li><b>Scope</b><span>Approved sources pass health, tenant, schema, and provenance checks.</span></li><li><b>Decide</b><span>Known fixture cases produce the agreed readiness decisions.</span></li><li><b>Fail closed</b><span>Changed or stale evidence invalidates approval; a policy hold produces no write attempt.</span></li><li><b>Inspect</b><span>The client can review and export the decision, evidence revisions, approvals, and event history.</span></li><li><b>Respect limits</b><span>No unapproved destination, permission, source, or action is exercised.</span></li></ol>
+    </section>
+
+    <section class="cta"><p class="eyebrow">A decision worth making is a decision worth evidencing.</p><h2>Start with the workflow, boundary, and acceptor.</h2><a class="button gold" href="https://trustechinc.com/contact-us/" rel="noopener">Contact Trustech</a><p class="small">Public contact link. Do not send credentials, secrets, or client exports through this site.</p></section>
+  </main>
+  <footer><div><img src="assets/trustech-logo.png" alt="Trustech"><p>Governed Operations</p></div><p>Analytics-free static site. No cookies, forms, accounts, or external scripts.</p><p><a href="https://trustechinc.com/" rel="noopener">Trustech, Inc.</a> · <a href="#governance">Boundaries</a></p></footer>
+</body>
+</html>

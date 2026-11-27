@@ -1,0 +1,32 @@
+# Trustech Governed Operations public site
+
+Static, dependency-free GitHub Pages site for the Trustech Governed Operations services-backed pilot.
+
+## Honest public classification
+
+- Route A is a **services-backed pilot** for a bounded, client-controlled deployment-readiness evidence engagement.
+- The interactive assessment is a **synthetic, browser-only demonstration**. It is not authorization, a security review, or a production-readiness certificate.
+- There is no authorized real connector, production write, production deployment, or buyer-accepted outcome.
+- Routes B and C are roadmap routes, not current production capabilities.
+
+## Serve locally
+
+```sh
+python3 -m http.server 8080
+```
+
+Open <http://localhost:8080/>.
+
+## Test
+
+```sh
+python3 scripts/test_site.py
+```
+
+The deterministic standard-library test checks required files, internal links and assets, HTML landmarks, metadata, Route A/B/C classification, synthetic labeling, prohibited public claims, analytics-free operation, and client-side assessment structure.
+
+## Privacy and deployment
+
+The site has no analytics, cookies, external JavaScript, forms that submit data, accounts, or backend. The readiness assessment runs in the browser and does not persist input. The only external public link is to `trustechinc.com`. The official logo was retrieved from the public Trustech website and stored locally so the published site does not make an image request to WordPress.
+
+Deploy the repository root with GitHub Pages. No build step is required.
