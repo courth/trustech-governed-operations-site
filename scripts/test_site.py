@@ -1,52 +1,118 @@
 #!/usr/bin/env python3
-"""Deterministic dependency-free checks for the static public site."""
+"""Deterministic dependency-free launch checks for the static public site."""
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 import re
+import struct
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = ["index.html", "404.html", "styles.css", "app.js", "favicon.svg", "assets/trustech-logo.png", "README.md", "robots.txt"]
+BASE_URL = "https://courth.github.io/trustech-governed-operations-site/"
+SOCIAL_URL = BASE_URL + "assets/social-preview.png"
+REQUIRED = [
+    "index.html", "404.html", "legal.html", "styles.css", "app.js",
+    "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
+    "README.md", "robots.txt", "sitemap.xml", ".well-known/security.txt",
+    ".github/workflows/site-ci.yml", "scripts/smoke_site.py",
+]
 
 class Inspector(HTMLParser):
     def __init__(self):
-        super().__init__(); self.tags=[]; self.ids=set(); self.links=[]; self.images=[]; self.meta={}; self.scripts=[]; self.forms=[]
+        super().__init__()
+        self.tags=[]; self.ids=set(); self.links=[]; self.images=[]
+        self.meta={}; self.properties={}; self.scripts=[]; self.forms=[]; self.link_rels={}
     def handle_starttag(self, tag, attrs):
         d=dict(attrs); self.tags.append(tag)
         if d.get("id"): self.ids.add(d["id"])
         if tag=="a" and d.get("href"): self.links.append(d["href"])
         if tag=="img" and d.get("src"): self.images.append((d["src"], d.get("alt")))
         if tag=="meta" and d.get("name"): self.meta[d["name"]]=d.get("content","")
+        if tag=="meta" and d.get("property"): self.properties[d["property"]]=d.get("content","")
+        if tag=="link" and d.get("rel") and d.get("href"):
+            for rel in d["rel"].split(): self.link_rels[rel]=d["href"]
         if tag=="script" and d.get("src"): self.scripts.append(d["src"])
         if tag=="form": self.forms.append(d)
 
 def fail(message):
     print(f"FAIL: {message}"); return 1
 
+def png_size(path):
+    with path.open("rb") as f:
+        if f.read(8) != b"\x89PNG\r\n\x1a\n": return None
+        length = struct.unpack(">I", f.read(4))[0]
+        if f.read(4) != b"IHDR" or length < 8: return None
+        return struct.unpack(">II", f.read(8))
+
+def local_target(page, ref):
+    path=urlparse(ref).path
+    if not path: return page
+    if path.startswith("/"):
+        prefix="/trustech-governed-operations-site/"
+        if not path.startswith(prefix): return None
+        path=path[len(prefix):]
+    return ROOT/path
+
+def inspect_local_refs(page, parser):
+    errors=0
+    refs=parser.links + parser.scripts + [src for src,_ in parser.images] + list(parser.link_rels.values())
+    for ref in refs:
+        u=urlparse(ref)
+        if ref.startswith("#"):
+            if ref[1:] not in parser.ids: errors += fail(f"broken fragment {ref} in {page.name}")
+        elif not u.scheme and not ref.startswith(("#", "mailto:")):
+            target=local_target(page, ref)
+            if target is not None and u.path and not target.exists(): errors += fail(f"broken local reference {ref} in {page.name}")
+    return errors
+
 def main():
     errors=0
     for rel in REQUIRED:
         if not (ROOT/rel).is_file(): errors += fail(f"missing {rel}")
     if errors: return errors
+
     text=(ROOT/"index.html").read_text(encoding="utf-8")
     low=text.lower(); p=Inspector(); p.feed(text)
     for tag in ("header","nav","main","section","footer","h1"):
         if tag not in p.tags: errors += fail(f"missing semantic element <{tag}>")
     for name in ("description","viewport","robots"):
         if not p.meta.get(name): errors += fail(f"missing meta {name}")
+    expected_meta={
+        "twitter:card":"summary_large_image", "twitter:title":"Trustech Governed Operations",
+        "twitter:description":"Governed deployment-readiness evidence before a change.",
+        "twitter:image":SOCIAL_URL, "twitter:image:alt":"Trustech Governed Operations — evidence before action",
+    }
+    for name,value in expected_meta.items():
+        if p.meta.get(name)!=value: errors += fail(f"missing or incorrect meta {name}")
+    expected_props={
+        "og:title":"Trustech Governed Operations", "og:description":"Governed deployment-readiness evidence before a change.",
+        "og:type":"website", "og:url":BASE_URL, "og:site_name":"Trustech Governed Operations",
+        "og:image":SOCIAL_URL, "og:image:secure_url":SOCIAL_URL,
+        "og:image:type":"image/png", "og:image:width":"1200", "og:image:height":"630",
+        "og:image:alt":"Trustech Governed Operations — evidence before action",
+    }
+    for name,value in expected_props.items():
+        if p.properties.get(name)!=value: errors += fail(f"missing or incorrect property {name}")
+    if p.link_rels.get("canonical") != BASE_URL: errors += fail("canonical URL missing or incorrect")
     for required_id in ("routes","assessment","offer","governance","acceptance","readiness-form","result"):
         if required_id not in p.ids: errors += fail(f"missing id #{required_id}")
+    errors += inspect_local_refs(ROOT/"index.html", p)
     for href in p.links:
         u=urlparse(href)
-        if href.startswith("#") and href[1:] not in p.ids: errors += fail(f"broken fragment {href}")
-        elif not u.scheme and not href.startswith("#"):
-            target=(ROOT/u.path)
-            if u.path and not target.exists(): errors += fail(f"broken local link {href}")
-        elif u.scheme and u.netloc not in {"trustechinc.com","www.trustechinc.com"}: errors += fail(f"unapproved external host {u.netloc}")
+        if u.scheme in {"http","https"} and u.netloc not in {"trustechinc.com","www.trustechinc.com"}:
+            errors += fail(f"unapproved external host {u.netloc}")
     for src,alt in p.images:
-        if not (ROOT/src).is_file(): errors += fail(f"missing image {src}")
         if alt is None: errors += fail(f"image missing alt {src}")
+
+    legal_text=(ROOT/"legal.html").read_text(encoding="utf-8")
+    legal=Inspector(); legal.feed(legal_text)
+    errors += inspect_local_refs(ROOT/"legal.html", legal)
+    for phrase in ("private pilot", "privacy", "terms", "no cookies", "client-created"):
+        if phrase not in legal_text.lower(): errors += fail(f"legal disclosure missing: {phrase}")
+    if "legal.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to legal disclosure")
+
     claims=["services-backed pilot","synthetic demonstration","no authorized real connector","route a","route b","route c","roadmap","no production write"]
     for claim in claims:
         if claim not in low: errors += fail(f"required public claim absent: {claim}")
@@ -63,10 +129,34 @@ def main():
     js=(ROOT/"app.js").read_text(encoding="utf-8")
     for token in ("FormData", "external actions: none", "HOLD", "REVIEW"):
         if token not in js: errors += fail(f"assessment behavior token absent: {token}")
-    logo=(ROOT/"assets/trustech-logo.png")
-    if logo.stat().st_size < 5000: errors += fail("logo file suspiciously small")
+
+    if png_size(ROOT/"assets/social-preview.png") != (1200,630): errors += fail("social preview must be a 1200x630 PNG")
+    if (ROOT/"assets/trustech-logo.png").stat().st_size < 5000: errors += fail("logo file suspiciously small")
+
+    sitemap=ET.parse(ROOT/"sitemap.xml").getroot()
+    ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls=[e.text for e in sitemap.findall("s:url/s:loc",ns)]
+    if urls != [BASE_URL, BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
+    robots=(ROOT/"robots.txt").read_text(encoding="utf-8")
+    if f"Sitemap: {BASE_URL}sitemap.xml" not in robots: errors += fail("robots.txt missing absolute sitemap URL")
+
+    security=(ROOT/".well-known/security.txt").read_text(encoding="utf-8")
+    for field in ("Contact:","Expires:","Canonical:","Policy:"):
+        if field not in security: errors += fail(f"security.txt missing {field}")
+    if f"Canonical: {BASE_URL}.well-known/security.txt" not in security: errors += fail("security.txt canonical URL incorrect")
+    m=re.search(r"^Expires:\s*(\S+)", security, re.M)
+    try:
+        expiry=datetime.fromisoformat(m.group(1).replace("Z","+00:00")) if m else None
+        if not expiry or expiry <= datetime.now(timezone.utc): errors += fail("security.txt Expires is not in the future")
+    except ValueError: errors += fail("security.txt Expires is invalid")
+
+    workflow=(ROOT/".github/workflows/site-ci.yml").read_text(encoding="utf-8")
+    for token in ("push:","pull_request:","schedule:","11d5960a326750d5838078e36cf38b85af677262","python3 scripts/test_site.py","python3 scripts/smoke_site.py","https://courth.github.io/trustech-governed-operations-site/"):
+        if token not in workflow: errors += fail(f"CI workflow contract missing: {token}")
+    if re.search(r"uses:\s+[^@\s]+@(v\d+|main|master)\b", workflow): errors += fail("workflow action is not pinned to a commit SHA")
+
     if errors: print(f"RESULT: {errors} failure(s)")
-    else: print(f"RESULT: PASS — {len(REQUIRED)} required files, {len(p.links)} links, {len(p.ids)} IDs, claims and privacy boundaries verified")
+    else: print(f"RESULT: PASS — {len(REQUIRED)} launch artifacts, {len(p.links)} home links, metadata, claims, legal, security and CI contracts verified")
     return errors
 
 if __name__ == "__main__": sys.exit(main())

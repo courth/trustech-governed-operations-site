@@ -23,10 +23,10 @@ Open <http://localhost:8080/>.
 python3 scripts/test_site.py
 ```
 
-The deterministic standard-library test checks required files, internal links and assets, HTML landmarks, metadata, Route A/B/C classification, synthetic labeling, prohibited public claims, analytics-free operation, and client-side assessment structure.
+The deterministic standard-library test checks launch artifacts, internal links and assets, canonical/SEO/social metadata, the 1200×630 preview, sitemap, security.txt, private-pilot disclosures, CI workflow contract, Route A/B/C classification, synthetic labeling, prohibited public claims, analytics-free operation, and client-side assessment structure. Run `python3 scripts/smoke_site.py http://localhost:8080/` for HTTP checks when serving the repository root directly.
 
 ## Privacy and deployment
 
 The site has no analytics, cookies, external JavaScript, forms that submit data, accounts, or backend. The readiness assessment runs in the browser and does not persist input. The only external public link is to `trustechinc.com`. The official logo was retrieved from the public Trustech website and stored locally so the published site does not make an image request to WordPress.
 
-Deploy the repository root with GitHub Pages. No build step is required.
+Deploy the repository root with GitHub Pages. No build step is required. Relative site links and the smoke checker support the `/trustech-governed-operations-site/` GitHub Pages project subpath. GitHub Actions runs deterministic and local HTTP checks on pushes and a scheduled smoke test against the live Pages URL.

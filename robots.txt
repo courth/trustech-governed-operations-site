@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://courth.github.io/trustech-governed-operations-site/sitemap.xml

@@ -1,0 +1,49 @@
+name: Site CI
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Deterministic launch and local link checks
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Run deterministic launch contract
+        run: python3 scripts/test_site.py
+      - name: Serve at the GitHub Pages project subpath and smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/site-root"
+          project="trustech-governed-operations-site"
+          mkdir -p "$root/$project"
+          cp -R . "$root/$project/"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$root" >"$RUNNER_TEMP/site-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          python3 scripts/smoke_site.py "http://127.0.0.1:4173/$project/"
+
+  live-smoke:
+    name: Scheduled live GitHub Pages smoke
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out smoke checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check the published project-subpath site
+        run: python3 scripts/smoke_site.py "https://courth.github.io/trustech-governed-operations-site/"
