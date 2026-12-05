@@ -96,7 +96,7 @@ def main():
     for name,value in expected_props.items():
         if p.properties.get(name)!=value: errors += fail(f"missing or incorrect property {name}")
     if p.link_rels.get("canonical") != BASE_URL: errors += fail("canonical URL missing or incorrect")
-    for required_id in ("routes","assessment","offer","governance","acceptance","readiness-form","result"):
+    for required_id in ("routes","assessment","offer","packages","governance","acceptance","readiness-form","result"):
         if required_id not in p.ids: errors += fail(f"missing id #{required_id}")
     errors += inspect_local_refs(ROOT/"index.html", p)
     for href in p.links:
@@ -113,7 +113,7 @@ def main():
         if phrase not in legal_text.lower(): errors += fail(f"legal disclosure missing: {phrase}")
     if "legal.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to legal disclosure")
 
-    claims=["services-backed pilot","synthetic demonstration","no authorized real connector","route a","route b","route c","roadmap","no production write"]
+    claims=["services-backed pilot","synthetic demonstration","no authorized real connector","route a","route b","route c","roadmap","no production write","fixed-scope paid discovery","forward-deployed enterprise engineering","refund or cancellation","named acceptor","pricing remains an unvalidated hypothesis"]
     for claim in claims:
         if claim not in low: errors += fail(f"required public claim absent: {claim}")
     prohibited=[r"production[- ]ready",r"enterprise[- ]grade",r"guaranteed roi",r"certified connector"]

@@ -8,6 +8,7 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 - The interactive assessment is a **synthetic, browser-only demonstration**. It is not authorization, a security review, or a production-readiness certificate.
 - There is no authorized real connector, production write, production deployment, or buyer-accepted outcome.
 - Routes B and C are roadmap routes, not current production capabilities.
+- The public offer separates fixed-scope paid discovery from forward-deployed enterprise engineering, with distinct buyers, deliverables, boundaries, acceptance, support, and advancement gates. Pricing remains an unvalidated hypothesis and no online charge is enabled.
 
 ## Serve locally
 
