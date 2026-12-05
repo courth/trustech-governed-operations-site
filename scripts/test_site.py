@@ -121,6 +121,7 @@ def main():
         for m in re.finditer(pattern, low):
             context=low[max(0,m.start()-40):m.end()+40]
             if not any(bound in context for bound in ("no ","not ","without ")): errors += fail(f"unbounded claim: {m.group(0)}")
+    if "section[id]{scroll-margin-top:" not in (ROOT/"styles.css").read_text().replace(" ", ""): errors += fail("anchor targets lack sticky-header offset")
     banned=["google-analytics","googletagmanager","segment.com","mixpanel","hotjar","clarity.ms"]
     for token in banned:
         if token in low or token in (ROOT/"app.js").read_text().lower(): errors += fail(f"analytics dependency found: {token}")

@@ -26,3 +26,5 @@
 .package-action { margin-top: 1.4rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .package-action p { margin: 0; }
 @media (max-width: 760px) { .package-grid { grid-template-columns: 1fr; } .commercial-terms { grid-template-columns: 1fr; } }
+
+section[id]{scroll-margin-top:90px}
