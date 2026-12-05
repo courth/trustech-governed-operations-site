@@ -10,6 +10,10 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 - Routes B and C are roadmap routes, not current production capabilities.
 - The public offer separates fixed-scope paid discovery from forward-deployed enterprise engineering, with distinct buyers, deliverables, boundaries, acceptance, support, and advancement gates. Pricing remains an unvalidated hypothesis and no online charge is enabled.
 
+## Buyer-validation asset
+
+`buyer-evaluation.html` is a print-ready, non-submitting qualification worksheet for a named buyer conversation. It separates fixed-scope paid discovery from forward-deployed engineering and fails closed on missing owners, authority, data boundaries, and acceptance. It is preparation for buyer evidence, not buyer evidence itself.
+
 ## Serve locally
 
 ```sh
