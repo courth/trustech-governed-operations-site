@@ -121,6 +121,13 @@ def main():
     if buyer.forms: errors += fail("buyer worksheet must not submit data")
     if "buyer-evaluation.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to buyer worksheet")
 
+    discovery_contact = "mailto:info@trustechinc.com?subject=Trustech%20Governed%20Operations%20discovery%20request"
+    if discovery_contact not in p.links: errors += fail("home page lacks the approved fixed-scope discovery contact path")
+    if "complete the buyer evaluation worksheet before contacting trustech" not in low:
+        errors += fail("discovery contact path lacks qualification guidance")
+    if "do not include credentials, secrets, personnel data, or client exports" not in low:
+        errors += fail("discovery contact path lacks data-safety guidance")
+
     claims=["services-backed pilot","synthetic demonstration","no authorized real connector","route a","route b","route c","roadmap","no production write","fixed-scope paid discovery","forward-deployed enterprise engineering","refund or cancellation","named acceptor","pricing remains an unvalidated hypothesis"]
     for claim in claims:
         if claim not in low: errors += fail(f"required public claim absent: {claim}")
