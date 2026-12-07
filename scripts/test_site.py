@@ -122,6 +122,13 @@ def main():
     if "buyer-evaluation.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to buyer worksheet")
 
     discovery_contact = "mailto:info@trustechinc.com?subject=Trustech%20Governed%20Operations%20discovery%20request"
+    if discovery_contact not in buyer.links:
+        errors += fail("buyer worksheet lacks the approved fixed-scope discovery contact path")
+    if any(urlparse(h).netloc in {"trustechinc.com", "www.trustechinc.com"} and urlparse(h).path.startswith("/contact") for h in buyer.links):
+        errors += fail("buyer worksheet must not route qualification notes through the public contact form")
+    if "request an approved channel before sharing any worksheet details" not in buyer_text.lower():
+        errors += fail("buyer worksheet lacks approved-channel guidance")
+
     if discovery_contact not in p.links: errors += fail("home page lacks the approved fixed-scope discovery contact path")
     if "complete the buyer evaluation worksheet before contacting trustech" not in low:
         errors += fail("discovery contact path lacks qualification guidance")

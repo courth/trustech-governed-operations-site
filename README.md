@@ -14,7 +14,7 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 
 `buyer-evaluation.html` is a print-ready, non-submitting qualification worksheet for a named buyer conversation. It separates fixed-scope paid discovery from forward-deployed engineering and fails closed on missing owners, authority, data boundaries, and acceptance. It is preparation for buyer evidence, not buyer evidence itself.
 
-The fixed-scope discovery path uses Trustech's existing public `info@trustechinc.com` address with a prefilled subject. It sends nothing automatically and warns buyers not to include credentials, secrets, personnel data, or client exports. This creates an inbound qualification path; it is not a self-serve purchase, Stripe fulfillment, buyer evidence, or authorization to receive sensitive data.
+The home page and buyer worksheet use Trustech's existing public `info@trustechinc.com` address with the same prefilled subject. They send nothing automatically, replace the worksheet's former public-form handoff, and instruct buyers to request an approved channel before sharing worksheet details. This creates one consistent inbound qualification path; it is not a self-serve purchase, Stripe fulfillment, buyer evidence, or authorization to receive sensitive data.
 
 ## Serve locally
 
