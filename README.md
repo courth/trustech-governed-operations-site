@@ -14,6 +14,8 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 
 `buyer-evaluation.html` is a print-ready, non-submitting qualification worksheet for a named buyer conversation. It separates fixed-scope paid discovery from forward-deployed engineering and fails closed on missing owners, authority, data boundaries, and acceptance. It is preparation for buyer evidence, not buyer evidence itself.
 
+`pilot-measurement.html` is the next-stage, non-submitting proof contract. It binds one qualified workflow to a dated baseline, predeclared acceptance thresholds, reviewer effort, delivery economics, evidence ownership, stop conditions, and a named accept/defer/reject decision. It is an evaluation aid, not buyer acceptance or proof of ROI.
+
 The home page and buyer worksheet use Trustech's existing public `info@trustechinc.com` address with the same prefilled subject. They send nothing automatically, replace the worksheet's former public-form handoff, and instruct buyers to request an approved channel before sharing worksheet details. This creates one consistent inbound qualification path; it is not a self-serve purchase, Stripe fulfillment, buyer evidence, or authorization to receive sensitive data.
 
 ## Serve locally
