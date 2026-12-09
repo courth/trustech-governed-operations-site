@@ -14,6 +14,8 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 
 `buyer-evaluation.html` is a print-ready, non-submitting qualification worksheet for a named buyer conversation. It separates fixed-scope paid discovery from forward-deployed engineering and fails closed on missing owners, authority, data boundaries, and acceptance. It is preparation for buyer evidence, not buyer evidence itself.
 
+`buyer-conversation.html` is a print-ready, non-submitting evidence record for a separately authorized buyer discussion. It captures buyer-reviewed pain, current alternatives, budget and procurement, security boundaries, acceptance thresholds, and an explicit accept/defer/reject outcome while preserving unknowns. It does not itself create demand, authorization, a purchase, or permission to receive sensitive data.
+
 `sample-decision-packet.html` is a fictional, non-submitting worked example of a revision-bound HOLD decision. It shows verified facts, missing evidence, named acceptance, and zero external actions without implying buyer evidence or production readiness.
 
 `pilot-measurement.html` is the next-stage, non-submitting proof contract. It binds one qualified workflow to a dated baseline, predeclared acceptance thresholds, reviewer effort, delivery economics, evidence ownership, stop conditions, and a named accept/defer/reject decision. It is an evaluation aid, not buyer acceptance or proof of ROI.

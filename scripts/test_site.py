@@ -15,7 +15,7 @@ SOCIAL_URL = BASE_URL + "assets/social-preview.png"
 REQUIRED = [
     "index.html", "404.html", "legal.html", "styles.css", "app.js",
     "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
-    "README.md", "buyer-evaluation.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
+    "README.md", "buyer-evaluation.html", "buyer-conversation.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
     ".github/workflows/site-ci.yml", "scripts/smoke_site.py",
 ]
 
@@ -121,6 +121,15 @@ def main():
     if buyer.forms: errors += fail("buyer worksheet must not submit data")
     if "buyer-evaluation.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to buyer worksheet")
 
+    conversation_text=(ROOT/"buyer-conversation.html").read_text(encoding="utf-8")
+    conversation=Inspector(); conversation.feed(conversation_text)
+    errors += inspect_local_refs(ROOT/"buyer-conversation.html", conversation)
+    for phrase in ("buyer conversation record", "named decision", "current alternative", "budget range", "security path", "acceptance threshold", "buyer-authored", "accept", "defer", "reject", "do not include"):
+        if phrase not in conversation_text.lower(): errors += fail(f"buyer conversation record missing: {phrase}")
+    if conversation.forms: errors += fail("buyer conversation record must not submit data")
+    if "buyer-conversation.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to buyer conversation record")
+    if "buyer-conversation.html" not in [urlparse(h).path for h in buyer.links]: errors += fail("buyer worksheet does not advance to buyer conversation record")
+
     measurement_text=(ROOT/"pilot-measurement.html").read_text(encoding="utf-8")
     measurement=Inspector(); measurement.feed(measurement_text)
     errors += inspect_local_refs(ROOT/"pilot-measurement.html", measurement)
@@ -176,7 +185,7 @@ def main():
     sitemap=ET.parse(ROOT/"sitemap.xml").getroot()
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls=[e.text for e in sitemap.findall("s:url/s:loc",ns)]
-    if urls != [BASE_URL, BASE_URL+"buyer-evaluation.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
+    if urls != [BASE_URL, BASE_URL+"buyer-evaluation.html", BASE_URL+"buyer-conversation.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
     robots=(ROOT/"robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {BASE_URL}sitemap.xml" not in robots: errors += fail("robots.txt missing absolute sitemap URL")
 
