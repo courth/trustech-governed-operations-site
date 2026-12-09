@@ -15,7 +15,7 @@ SOCIAL_URL = BASE_URL + "assets/social-preview.png"
 REQUIRED = [
     "index.html", "404.html", "legal.html", "styles.css", "app.js",
     "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
-    "README.md", "buyer-evaluation.html", "pilot-measurement.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
+    "README.md", "buyer-evaluation.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
     ".github/workflows/site-ci.yml", "scripts/smoke_site.py",
 ]
 
@@ -130,6 +130,14 @@ def main():
     if "pilot-measurement.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to pilot measurement worksheet")
     if "pilot-measurement.html" not in [urlparse(h).path for h in buyer.links]: errors += fail("buyer worksheet does not advance to pilot measurement worksheet")
 
+    sample_text=(ROOT/"sample-decision-packet.html").read_text(encoding="utf-8")
+    sample=Inspector(); sample.feed(sample_text)
+    errors += inspect_local_refs(ROOT/"sample-decision-packet.html", sample)
+    for phrase in ("synthetic worked example", "source revision", "hold", "missing evidence", "named acceptor", "external actions", "not buyer evidence", "not a production-readiness certificate"):
+        if phrase not in sample_text.lower(): errors += fail(f"sample decision packet missing: {phrase}")
+    if sample.forms: errors += fail("sample decision packet must not submit data")
+    if "sample-decision-packet.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to sample decision packet")
+
     discovery_contact = "mailto:info@trustechinc.com?subject=Trustech%20Governed%20Operations%20discovery%20request"
     if discovery_contact not in buyer.links:
         errors += fail("buyer worksheet lacks the approved fixed-scope discovery contact path")
@@ -168,7 +176,7 @@ def main():
     sitemap=ET.parse(ROOT/"sitemap.xml").getroot()
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls=[e.text for e in sitemap.findall("s:url/s:loc",ns)]
-    if urls != [BASE_URL, BASE_URL+"buyer-evaluation.html", BASE_URL+"pilot-measurement.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
+    if urls != [BASE_URL, BASE_URL+"buyer-evaluation.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
     robots=(ROOT/"robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {BASE_URL}sitemap.xml" not in robots: errors += fail("robots.txt missing absolute sitemap URL")
 
