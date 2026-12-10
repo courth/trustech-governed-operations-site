@@ -16,6 +16,8 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 
 `discovery-scope.html` is a print-ready proposed order brief for the fixed-scope Route A discovery path. It fixes one decision, one client-created read-only export, deliverables, exclusions, buyer responsibilities, acceptance, change control, and signed-agreement-only cancellation/refund handling. It is not a quote, contract, validated price, or online purchase.
 
+`enterprise-scope.html` is a separate print-ready forward-deployed engineering scope brief. It binds one named workflow to accountable owners, observe/prepare authority by default, explicit commit/emit gates, client-approved environment and data boundaries, measurable acceptance, support, and exit/handoff. It is not a quote, contract, validated price, production-qualified product, or implied Route B/C capability.
+
 `buyer-conversation.html` is a print-ready, non-submitting evidence record for a separately authorized buyer discussion. It captures buyer-reviewed pain, current alternatives, budget and procurement, security boundaries, acceptance thresholds, and an explicit accept/defer/reject outcome while preserving unknowns. It does not itself create demand, authorization, a purchase, or permission to receive sensitive data.
 
 `sample-decision-packet.html` is a fictional, non-submitting worked example of a revision-bound HOLD decision. It shows verified facts, missing evidence, named acceptance, and zero external actions without implying buyer evidence or production readiness.

@@ -15,7 +15,7 @@ SOCIAL_URL = BASE_URL + "assets/social-preview.png"
 REQUIRED = [
     "index.html", "404.html", "legal.html", "styles.css", "app.js",
     "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
-    "README.md", "buyer-evaluation.html", "buyer-conversation.html", "discovery-scope.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
+    "README.md", "buyer-evaluation.html", "buyer-conversation.html", "discovery-scope.html", "enterprise-scope.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
     ".github/workflows/site-ci.yml", "scripts/smoke_site.py",
 ]
 
@@ -139,6 +139,15 @@ def main():
     if "discovery-scope.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to discovery scope brief")
     if "mailto:info@trustechinc.com?subject=Trustech%20Governed%20Operations%20discovery%20request" not in scope.links: errors += fail("discovery scope brief lacks approved contact path")
 
+    enterprise_text=(ROOT/"enterprise-scope.html").read_text(encoding="utf-8")
+    enterprise=Inspector(); enterprise.feed(enterprise_text)
+    errors += inspect_local_refs(ROOT/"enterprise-scope.html", enterprise)
+    for phrase in ("forward-deployed engineering scope brief", "one named workflow", "named sponsor", "system owner", "security owner", "acceptance owner", "observe and prepare", "commit or emit", "client-approved environment", "support window", "exit and handoff", "not a quote or contract", "pricing remains an unvalidated hypothesis", "do not include"):
+        if phrase not in enterprise_text.lower(): errors += fail(f"enterprise scope brief missing: {phrase}")
+    if enterprise.forms: errors += fail("enterprise scope brief must not submit data")
+    if "enterprise-scope.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to enterprise scope brief")
+    if "mailto:info@trustechinc.com?subject=Trustech%20forward-deployed%20engineering%20scope%20request" not in enterprise.links: errors += fail("enterprise scope brief lacks approved contact path")
+
     measurement_text=(ROOT/"pilot-measurement.html").read_text(encoding="utf-8")
     measurement=Inspector(); measurement.feed(measurement_text)
     errors += inspect_local_refs(ROOT/"pilot-measurement.html", measurement)
@@ -194,7 +203,7 @@ def main():
     sitemap=ET.parse(ROOT/"sitemap.xml").getroot()
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls=[e.text for e in sitemap.findall("s:url/s:loc",ns)]
-    if urls != [BASE_URL, BASE_URL+"buyer-evaluation.html", BASE_URL+"buyer-conversation.html", BASE_URL+"discovery-scope.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
+    if urls != [BASE_URL, BASE_URL+"buyer-evaluation.html", BASE_URL+"buyer-conversation.html", BASE_URL+"discovery-scope.html", BASE_URL+"enterprise-scope.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
     robots=(ROOT/"robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {BASE_URL}sitemap.xml" not in robots: errors += fail("robots.txt missing absolute sitemap URL")
 
