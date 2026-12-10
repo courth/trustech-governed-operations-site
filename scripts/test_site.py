@@ -15,7 +15,7 @@ SOCIAL_URL = BASE_URL + "assets/social-preview.png"
 REQUIRED = [
     "index.html", "404.html", "legal.html", "styles.css", "app.js",
     "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
-    "README.md", "buyer-evaluation.html", "buyer-conversation.html", "discovery-scope.html", "enterprise-scope.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
+    "README.md", "start.html", "buyer-evaluation.html", "buyer-conversation.html", "discovery-scope.html", "enterprise-scope.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
     ".github/workflows/site-ci.yml", "scripts/smoke_site.py",
 ]
 
@@ -113,6 +113,16 @@ def main():
         if phrase not in legal_text.lower(): errors += fail(f"legal disclosure missing: {phrase}")
     if "legal.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to legal disclosure")
 
+    start_text=(ROOT/"start.html").read_text(encoding="utf-8")
+    start=Inspector(); start.feed(start_text)
+    errors += inspect_local_refs(ROOT/"start.html", start)
+    for phrase in ("start with one deployment decision", "fixed-scope paid discovery", "forward-deployed enterprise engineering", "named budget owner", "named acceptor", "client-created read-only export", "approved channel", "do not include", "no online charge"):
+        if phrase not in start_text.lower(): errors += fail(f"start page missing: {phrase}")
+    if start.forms: errors += fail("start page must not submit data")
+    for target in ("buyer-evaluation.html", "discovery-scope.html", "enterprise-scope.html", "buyer-conversation.html"):
+        if target not in [urlparse(h).path for h in start.links]: errors += fail(f"start page lacks {target}")
+    if "start.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to start page")
+
     buyer_text=(ROOT/"buyer-evaluation.html").read_text(encoding="utf-8")
     buyer=Inspector(); buyer.feed(buyer_text)
     errors += inspect_local_refs(ROOT/"buyer-evaluation.html", buyer)
@@ -203,7 +213,7 @@ def main():
     sitemap=ET.parse(ROOT/"sitemap.xml").getroot()
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls=[e.text for e in sitemap.findall("s:url/s:loc",ns)]
-    if urls != [BASE_URL, BASE_URL+"buyer-evaluation.html", BASE_URL+"buyer-conversation.html", BASE_URL+"discovery-scope.html", BASE_URL+"enterprise-scope.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
+    if urls != [BASE_URL, BASE_URL+"start.html", BASE_URL+"buyer-evaluation.html", BASE_URL+"buyer-conversation.html", BASE_URL+"discovery-scope.html", BASE_URL+"enterprise-scope.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
     robots=(ROOT/"robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {BASE_URL}sitemap.xml" not in robots: errors += fail("robots.txt missing absolute sitemap URL")
 

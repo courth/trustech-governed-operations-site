@@ -12,6 +12,8 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 
 ## Buyer-validation asset
 
+`start.html` is the public engagement router. It separates fixed-scope paid discovery from forward-deployed enterprise engineering, requires named ownership and acceptance gates, and routes only a minimal email request for an approved channel. It has no form, analytics, or online charge.
+
 `buyer-evaluation.html` is a print-ready, non-submitting qualification worksheet for a named buyer conversation. It separates fixed-scope paid discovery from forward-deployed engineering and fails closed on missing owners, authority, data boundaries, and acceptance. It is preparation for buyer evidence, not buyer evidence itself.
 
 `discovery-scope.html` is a print-ready proposed order brief for the fixed-scope Route A discovery path. It fixes one decision, one client-created read-only export, deliverables, exclusions, buyer responsibilities, acceptance, change control, and signed-agreement-only cancellation/refund handling. It is not a quote, contract, validated price, or online purchase.
