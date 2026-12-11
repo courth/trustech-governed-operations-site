@@ -201,6 +201,10 @@ def main():
     if "section[id]{scroll-margin-top:" not in normalized_css: errors += fail("anchor targets lack sticky-header offset")
     if ":focus-visible{" not in normalized_css: errors += fail("keyboard focus indicator contract missing")
     if "@media(forced-colors:active)" not in normalized_css: errors += fail("forced-colors accessibility contract missing")
+    if "@media(prefers-reduced-motion:reduce)" not in normalized_css: errors += fail("reduced-motion accessibility contract missing")
+    if "scroll-behavior:auto" not in normalized_css: errors += fail("reduced-motion contract must disable smooth scrolling")
+    if 'id="result" class="result-panel" tabindex="-1"' not in (ROOT/"index.html").read_text(encoding="utf-8"):
+        errors += fail("synthetic result panel must accept programmatic focus")
     banned=["google-analytics","googletagmanager","segment.com","mixpanel","hotjar","clarity.ms"]
     for token in banned:
         if token in low or token in (ROOT/"app.js").read_text().lower(): errors += fail(f"analytics dependency found: {token}")
