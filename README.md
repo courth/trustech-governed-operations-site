@@ -42,7 +42,7 @@ Open <http://localhost:8080/>.
 python3 scripts/test_site.py
 ```
 
-The deterministic standard-library test checks launch artifacts, internal links and assets, canonical/SEO/social metadata, the 1200×630 preview, sitemap, security.txt, private-pilot disclosures, CI workflow contract, Route A/B/C classification, synthetic labeling, prohibited public claims, analytics-free operation, and client-side assessment structure. Run `python3 scripts/smoke_site.py http://localhost:8080/` for HTTP checks when serving the repository root directly.
+The deterministic standard-library test checks launch artifacts, internal links and assets, canonical/SEO/social metadata, the 1200×630 preview, sitemap, security.txt, private-pilot disclosures, CI workflow contract, Route A/B/C classification, synthetic labeling, prohibited public claims, analytics-free operation, keyboard focus and forced-colors accessibility contracts, and client-side assessment structure. Run `python3 scripts/smoke_site.py http://localhost:8080/` for HTTP checks when serving the repository root directly.
 
 ## Privacy and deployment
 
