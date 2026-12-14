@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+import json
 import re
 import struct
 import sys
@@ -131,6 +132,25 @@ def main():
     if launch.forms: errors += fail("agent launch-readiness page must not submit data")
     if "agent-launch-readiness.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to agent launch-readiness page")
     if "buyer-evaluation.html" not in [urlparse(h).path for h in launch.links]: errors += fail("agent launch-readiness page does not advance to buyer evaluation")
+    structured_match=re.search(r'<script type="application/ld\+json">(.*?)</script>', launch_text, re.S)
+    if not structured_match:
+        errors += fail("agent launch-readiness page lacks JSON-LD service metadata")
+    else:
+        try:
+            structured=json.loads(structured_match.group(1))
+            expected_structured={
+                "@context":"https://schema.org", "@type":"Service",
+                "name":"AI agent launch-readiness discovery",
+                "url":BASE_URL+"agent-launch-readiness.html",
+                "provider":{"@type":"Organization","name":"Trustech, Inc.","url":"https://trustechinc.com/"},
+                "serviceType":"AI agent launch-readiness discovery",
+                "audience":{"@type":"BusinessAudience","audienceType":"Platform engineering, AI platform, release governance, and security leaders"},
+                "offers":{"@type":"Offer","description":"Unvalidated fixed-fee hypothesis of $7,500–$15,000; final fees and terms require a signed agreement.","url":BASE_URL+"buyer-evaluation.html"},
+            }
+            for key,value in expected_structured.items():
+                if structured.get(key)!=value: errors += fail(f"agent launch-readiness structured metadata mismatch: {key}")
+        except json.JSONDecodeError:
+            errors += fail("agent launch-readiness JSON-LD is invalid JSON")
 
     buyer_text=(ROOT/"buyer-evaluation.html").read_text(encoding="utf-8")
     buyer=Inspector(); buyer.feed(buyer_text)
