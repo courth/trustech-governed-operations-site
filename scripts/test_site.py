@@ -16,7 +16,7 @@ REQUIRED = [
     "index.html", "404.html", "legal.html", "styles.css", "app.js",
     "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
     "README.md", "start.html", "buyer-evaluation.html", "buyer-conversation.html", "discovery-scope.html", "enterprise-scope.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
-    ".github/workflows/site-ci.yml", "scripts/smoke_site.py",
+    ".github/workflows/site-ci.yml", "scripts/smoke_site.py", "scripts/verify_live_site.py",
 ]
 
 class Inspector(HTMLParser):
@@ -235,7 +235,7 @@ def main():
     except ValueError: errors += fail("security.txt Expires is invalid")
 
     workflow=(ROOT/".github/workflows/site-ci.yml").read_text(encoding="utf-8")
-    for token in ("push:","pull_request:","schedule:","11d5960a326750d5838078e36cf38b85af677262","python3 scripts/test_site.py","python3 scripts/smoke_site.py","https://courth.github.io/trustech-governed-operations-site/"):
+    for token in ("push:","pull_request:","schedule:","11d5960a326750d5838078e36cf38b85af677262","python3 scripts/test_site.py","python3 scripts/smoke_site.py","python3 scripts/verify_live_site.py","github.event_name == 'push'","https://courth.github.io/trustech-governed-operations-site/"):
         if token not in workflow: errors += fail(f"CI workflow contract missing: {token}")
     if re.search(r"uses:\s+[^@\s]+@(v\d+|main|master)\b", workflow): errors += fail("workflow action is not pinned to a commit SHA")
 
