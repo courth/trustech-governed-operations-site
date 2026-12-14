@@ -15,7 +15,7 @@ SOCIAL_URL = BASE_URL + "assets/social-preview.png"
 REQUIRED = [
     "index.html", "404.html", "legal.html", "styles.css", "app.js",
     "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
-    "README.md", "start.html", "buyer-evaluation.html", "buyer-conversation.html", "discovery-scope.html", "enterprise-scope.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
+    "README.md", "start.html", "agent-launch-readiness.html", "buyer-evaluation.html", "buyer-conversation.html", "discovery-scope.html", "enterprise-scope.html", "pilot-measurement.html", "sample-decision-packet.html", "robots.txt", "sitemap.xml", ".well-known/security.txt",
     ".github/workflows/site-ci.yml", "scripts/smoke_site.py", "scripts/verify_live_site.py",
 ]
 
@@ -123,6 +123,15 @@ def main():
         if target not in [urlparse(h).path for h in start.links]: errors += fail(f"start page lacks {target}")
     if "start.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to start page")
 
+    launch_text=(ROOT/"agent-launch-readiness.html").read_text(encoding="utf-8")
+    launch=Inspector(); launch.feed(launch_text)
+    errors += inspect_local_refs(ROOT/"agent-launch-readiness.html", launch)
+    for phrase in ("ai agent launch-readiness discovery", "one agent workflow", "one launch decision", "launch-definition brief", "evidence inventory", "gap and risk register", "hold or review packet", "closeout record", "observe and prepare only", "$7,500–$15,000", "unvalidated price hypothesis", "not a quote or contract", "do not include"):
+        if phrase not in launch_text.lower(): errors += fail(f"agent launch-readiness page missing: {phrase}")
+    if launch.forms: errors += fail("agent launch-readiness page must not submit data")
+    if "agent-launch-readiness.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to agent launch-readiness page")
+    if "buyer-evaluation.html" not in [urlparse(h).path for h in launch.links]: errors += fail("agent launch-readiness page does not advance to buyer evaluation")
+
     buyer_text=(ROOT/"buyer-evaluation.html").read_text(encoding="utf-8")
     buyer=Inspector(); buyer.feed(buyer_text)
     errors += inspect_local_refs(ROOT/"buyer-evaluation.html", buyer)
@@ -220,7 +229,7 @@ def main():
     sitemap=ET.parse(ROOT/"sitemap.xml").getroot()
     ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls=[e.text for e in sitemap.findall("s:url/s:loc",ns)]
-    if urls != [BASE_URL, BASE_URL+"start.html", BASE_URL+"buyer-evaluation.html", BASE_URL+"buyer-conversation.html", BASE_URL+"discovery-scope.html", BASE_URL+"enterprise-scope.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
+    if urls != [BASE_URL, BASE_URL+"start.html", BASE_URL+"agent-launch-readiness.html", BASE_URL+"buyer-evaluation.html", BASE_URL+"buyer-conversation.html", BASE_URL+"discovery-scope.html", BASE_URL+"enterprise-scope.html", BASE_URL+"pilot-measurement.html", BASE_URL+"sample-decision-packet.html", BASE_URL+"legal.html"]: errors += fail(f"sitemap URLs incorrect: {urls}")
     robots=(ROOT/"robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {BASE_URL}sitemap.xml" not in robots: errors += fail("robots.txt missing absolute sitemap URL")
 

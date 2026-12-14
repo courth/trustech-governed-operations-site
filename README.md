@@ -10,6 +10,10 @@ Static, dependency-free GitHub Pages site for the Trustech Governed Operations s
 - Routes B and C are roadmap routes, not current production capabilities.
 - The public offer separates fixed-scope paid discovery from forward-deployed enterprise engineering, with distinct buyers, deliverables, boundaries, acceptance, support, and advancement gates. Pricing remains an unvalidated hypothesis and no online charge is enabled.
 
+## Current vertical package
+
+`agent-launch-readiness.html` publishes the current Route A vertical for one AI agent workflow and one launch decision. It states the buyer trigger, five fixed deliverables, observe/prepare-only authority, stop criteria, and the $7,500–$15,000 unvalidated price hypothesis. It routes to the existing non-submitting buyer evaluation and approved-channel request; it is not a quote, contract, validated price, online purchase, or evidence of demand.
+
 ## Buyer-validation asset
 
 `start.html` is the public engagement router. It separates fixed-scope paid discovery from forward-deployed enterprise engineering, requires named ownership and acceptance gates, and routes only a minimal email request for an approved channel. It has no form, analytics, or online charge.

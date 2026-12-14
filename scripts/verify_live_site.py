@@ -14,7 +14,7 @@ DEFAULT_BASE = "https://courth.github.io/trustech-governed-operations-site/"
 PUBLIC_ARTIFACTS = (
     "index.html", "404.html", "legal.html", "styles.css", "app.js",
     "favicon.svg", "assets/trustech-logo.png", "assets/social-preview.png",
-    "start.html", "buyer-evaluation.html", "buyer-conversation.html",
+    "start.html", "agent-launch-readiness.html", "buyer-evaluation.html", "buyer-conversation.html",
     "discovery-scope.html", "enterprise-scope.html", "pilot-measurement.html",
     "sample-decision-packet.html", "robots.txt", "sitemap.xml",
     ".well-known/security.txt",
