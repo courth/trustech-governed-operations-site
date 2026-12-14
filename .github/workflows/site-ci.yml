@@ -47,10 +47,10 @@ jobs:
     steps:
       - name: Check out smoke checker
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Wait for and verify exact published artifact bytes
+        run: python3 scripts/verify_live_site.py "https://courth.github.io/trustech-governed-operations-site/" --attempts 30 --delay 10
       - name: Check the published project-subpath site
         run: python3 scripts/smoke_site.py "https://courth.github.io/trustech-governed-operations-site/"
-      - name: Verify exact published artifact bytes
-        run: python3 scripts/verify_live_site.py "https://courth.github.io/trustech-governed-operations-site/" --attempts 30 --delay 10
 
   secret-scan:
     name: Full-history secret scan

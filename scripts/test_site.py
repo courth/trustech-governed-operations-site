@@ -247,6 +247,8 @@ def main():
     for token in ("push:","pull_request:","schedule:","11d5960a326750d5838078e36cf38b85af677262","python3 scripts/test_site.py","python3 scripts/smoke_site.py","python3 scripts/verify_live_site.py","github.event_name == 'push'","https://courth.github.io/trustech-governed-operations-site/"):
         if token not in workflow: errors += fail(f"CI workflow contract missing: {token}")
     if re.search(r"uses:\s+[^@\s]+@(v\d+|main|master)\b", workflow): errors += fail("workflow action is not pinned to a commit SHA")
+    if workflow.find("python3 scripts/verify_live_site.py") > workflow.find("python3 scripts/smoke_site.py \"https://courth.github.io/trustech-governed-operations-site/\""):
+        errors += fail("live exact-revision verification must complete before broad live smoke")
 
     if errors: print(f"RESULT: {errors} failure(s)")
     else: print(f"RESULT: PASS — {len(REQUIRED)} launch artifacts, {len(p.links)} home links, metadata, claims, legal, security and CI contracts verified")
