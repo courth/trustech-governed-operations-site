@@ -33,6 +33,21 @@ def fetch(url, attempts=4):
             if attempt+1<attempts: time.sleep(1+attempt)
     raise RuntimeError(f"request failed for {url}: {last}")
 
+def next_target(clean, ref, origin, prefix):
+    """Resolve one reference; queue it when it stays inside the project subpath.
+
+    Same-origin references that escape the configured project prefix are a hard
+    failure: that is how a project-relative link such as /buyer-evaluation.html
+    becomes a silent 404 on GitHub Pages, and skipping it hides the defect.
+    """
+    if ref.startswith(("mailto:","tel:","javascript:")) or ref.startswith("#"): return None
+    target=urljoin(clean,ref).split("#",1)[0]
+    t=urlparse(target)
+    if (t.scheme,t.netloc)!=(origin.scheme,origin.netloc): return None
+    if not t.path.startswith(prefix):
+        raise RuntimeError(f"same-origin reference escapes project subpath: {clean} -> {target}")
+    return target
+
 def main():
     base=sys.argv[1] if len(sys.argv)>1 else DEFAULT_BASE
     if not base.endswith("/"): base += "/"
@@ -46,17 +61,17 @@ def main():
         if clean in seen: continue
         seen.add(clean)
         parsed=urlparse(clean)
-        if (parsed.scheme,parsed.netloc)!=(origin.scheme,origin.netloc) or not parsed.path.startswith(prefix): continue
+        if (parsed.scheme,parsed.netloc)!=(origin.scheme,origin.netloc): continue
+        if not parsed.path.startswith(prefix):
+            raise RuntimeError(f"same-origin URL escapes project subpath: {clean}")
         status,content_type,body=fetch(clean)
         if not 200 <= status < 400: raise RuntimeError(f"unexpected HTTP {status}: {clean}")
         results.append((status,clean,len(body)))
         if content_type=="text/html":
             parser=References(); parser.feed(body.decode("utf-8","replace"))
             for ref in parser.refs:
-                if ref.startswith(("mailto:","tel:","javascript:")) or ref.startswith("#"): continue
-                target=urljoin(clean,ref).split("#",1)[0]
-                t=urlparse(target)
-                if (t.scheme,t.netloc)==(origin.scheme,origin.netloc) and t.path.startswith(prefix): queue.append(target)
+                target=next_target(clean,ref,origin,prefix)
+                if target: queue.append(target)
     for status,url,size in results: print(f"OK {status} {size:>7} {url}")
     print(f"RESULT: PASS — {len(results)} project-subpath pages and assets returned successfully")
     return 0

@@ -270,6 +270,23 @@ def main():
     if workflow.find("python3 scripts/verify_live_site.py") > workflow.find("python3 scripts/smoke_site.py \"https://courth.github.io/trustech-governed-operations-site/\""):
         errors += fail("live exact-revision verification must complete before broad live smoke")
 
+    # Regression: same-origin references that escape the project subpath must fail the smoke
+    # checker instead of being skipped, otherwise a root-relative href 404s silently in production.
+    sys.path.insert(0, str(ROOT/"scripts"))
+    import smoke_site
+    home=BASE_URL+"index.html"
+    origin=urlparse(BASE_URL)
+    for bad_ref in ("/buyer-evaluation.html","../buyer-evaluation.html"):
+        try:
+            smoke_site.next_target(home, bad_ref, origin, origin.path)
+            errors += fail(f"smoke_site accepted escaping reference {bad_ref}")
+        except RuntimeError:
+            pass
+    if smoke_site.next_target(home, "buyer-evaluation.html", origin, origin.path) != BASE_URL+"buyer-evaluation.html":
+        errors += fail("smoke_site mis-resolved a project-relative reference")
+    if smoke_site.next_target(home, "https://example.com/x", origin, origin.path) is not None:
+        errors += fail("smoke_site queued an external reference")
+
     if errors: print(f"RESULT: {errors} failure(s)")
     else: print(f"RESULT: PASS — {len(REQUIRED)} launch artifacts, {len(p.links)} home links, metadata, claims, legal, security and CI contracts verified")
     return errors
