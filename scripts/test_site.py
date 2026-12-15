@@ -163,7 +163,7 @@ def main():
     conversation_text=(ROOT/"buyer-conversation.html").read_text(encoding="utf-8")
     conversation=Inspector(); conversation.feed(conversation_text)
     errors += inspect_local_refs(ROOT/"buyer-conversation.html", conversation)
-    for phrase in ("buyer conversation record", "named decision", "current alternative", "budget range", "security path", "acceptance threshold", "buyer-authored", "accept", "defer", "reject", "do not include"):
+    for phrase in ("buyer conversation record", "named decision", "current alternative", "budget range", "price hypothesis response", "$7,500–$15,000", "security path", "acceptance threshold", "buyer-authored", "accept", "defer", "reject", "do not include"):
         if phrase not in conversation_text.lower(): errors += fail(f"buyer conversation record missing: {phrase}")
     if conversation.forms: errors += fail("buyer conversation record must not submit data")
     if "buyer-conversation.html" not in [urlparse(h).path for h in p.links]: errors += fail("home page does not link to buyer conversation record")
